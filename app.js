@@ -133,13 +133,13 @@ function renderSatu() {
     if (missing.length) need.push('kategori ' + missing.map(p => PF_NAME[p]).join(' dan '));
     if (!inp.modal) need.push('modal');
     hero.innerHTML = `<div class="empty">Isi ${need.join(' dan ')} untuk melihat harga jual yang aman dari rugi.</div>`;
-    det.innerHTML = ''; return;
+    det.innerHTML = ''; renderSticky(null); return;
   }
   const R = {};
   for (const pf of pfs) R[pf] = compute(pf, inp);
   if (pfs.some(pf => !R[pf])) {
     hero.innerHTML = `<div class="empty">Target untung terlalu besar. Persen untung ditambah persen potongan tidak boleh mencapai 100%.</div>`;
-    det.innerHTML = ''; return;
+    det.innerHTML = ''; renderSticky(null); return;
   }
   if (pfs.length === 1) {
     const r = R[pfs[0]];
@@ -157,6 +157,7 @@ function renderSatu() {
   if (pfs.length === 2) html += compareTable(R);
   for (const pf of pfs) html += breakdown(pf, R[pf], inp);
   det.innerHTML = html;
+  renderSticky(R, inp);
 }
 
 const COLORS = { admin: '#F7A08A', ongkir: '#EE4D2D', promo: '#C2410C', live: '#FB923C', po: '#FDBA74', proses: '#A8300F',
@@ -167,7 +168,7 @@ function breakdown(pf, r, inp) {
   const bars = r.fees.map(f => `<i style="width:${(f.amt / P * 100).toFixed(2)}%;background:${COLORS[f.key]}"></i>`).join('')
     + `<i style="width:${Math.max(0, r.profit / P * 100).toFixed(2)}%;background:#18A058"></i>`;
   const lines = r.fees.map(f => `<div class="ln"><span class="sw" style="background:${COLORS[f.key]}"></span><span class="t">${f.label}${f.cap && f.amt >= f.cap ? ' (kena batas maks.)' : ''}</span><span class="v">${rp(f.amt)}</span></div>`).join('');
-  let h = `<div class="res"><h3>${PF_NAME[pf]}: rincian di harga ${rp(P)} <small>Potongan ${rp(r.potongan)}</small></h3>
+  let h = `<div class="res"><div class="rh"><b>Ke mana uangnya pergi</b><span>${PF_NAME[pf]} · harga ${rp(P)} · potongan ${rp(r.potongan)}</span></div>
     <div class="bar">${bars}</div>${lines}
     <div class="ln"><span class="sw" style="background:#9CA3AF"></span><span class="t">Modal + kemasan</span><span class="v">${rp(inp.cost)}</span></div>
     <div class="ln tot"><span class="sw" style="background:#18A058"></span><span class="t">Masuk kantong (untung bersih)</span><span class="v" style="color:var(--ok)">${rp(r.profit)}</span></div></div>`;
@@ -250,7 +251,37 @@ function setK(k, v) {
   $('#logRow').style.display = S.tt.logOn ? '' : 'none';
   renderAll();
 }
-function renderAll() { if (S.mode === 'satu') renderSatu(); else renderBatchSettings(); }
+function renderAll() { renderSums(); if (S.mode === 'satu') renderSatu(); else renderBatchSettings(); }
+function renderSums() {
+  const s = S.sh, t = S.tt;
+  const sh = [s.status === 'mall' ? 'Mall' : 'Non-Star/Star', s.ongkir ? 'Gratis Ongkir XTRA' + (s.ukuran === 'khusus' ? ' (besar)' : '') : 'tanpa Ongkir XTRA',
+    s.promo === 'none' ? 'tanpa Promo XTRA' : s.promo === 'xtra' ? 'Promo XTRA' : 'Promo XTRA+'];
+  if (s.live) sh.push('Live XTRA'); if (s.preorder) sh.push('pre-order'); if (s.umk) sh.push('insentif UMK');
+  $('#sumSh').textContent = sh.join(' · ');
+  const tt = [t.status === 'mall' ? 'Mall' : 'Non-Mall', ['tanpa program', 'Growth Xtra', 'GMV Max ≥ 3%', 'Growth Xtra + GMV Max'][t.program], t.logOn ? 'logistik ' + ROUTE_ID(t.route) : 'tanpa logistik'];
+  $('#sumTt').textContent = tt.join(' · ');
+  $('#sumUm').textContent = 'Ke ' + rp(S.step) + ' terdekat ke atas';
+}
+function renderSticky(R, inp) {
+  const el = $('#sticky');
+  if (!R) { el.hidden = true; el.innerHTML = ''; return; }
+  const pfs = Object.keys(R);
+  const parts = pfs.map(pf => `<div class="sv"><small>Harga aman${pfs.length > 1 ? ' ' + PF_NAME[pf] : ''}</small><b>${rp(R[pf].price)}</b></div>`).join('');
+  let badge = '';
+  if (inp.now > 0) {
+    const pf = pfs[0], c = catRow(pf, S.cat[pf]);
+    const st = KE.status(KE.profitAt(pf, inp.now, c, optsFor(pf), inp.cost).profit, targetRp(inp, inp.now));
+    badge = `<span class="sp ${st}">${st === 'rugi' ? 'Rugi' : st === 'tipis' ? 'Tipis' : 'Aman'}</span>`;
+  }
+  el.innerHTML = parts + badge + '<span class="go">Rincian ›</span>';
+  el.hidden = stickyHide;
+}
+let stickyHide = false;
+function setupSticky() {
+  $('#sticky').addEventListener('click', () => $('#detail').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  const io = new IntersectionObserver(es => { stickyHide = es[0].isIntersecting; const el = $('#sticky'); if (el.innerHTML) el.hidden = stickyHide; });
+  io.observe($('#detail'));
+}
 
 // ---------- batch ----------
 const COLS = [
@@ -508,6 +539,6 @@ async function init() {
   } catch (e) { $('#heroOut').innerHTML = '<div class="empty">Data tarif gagal dimuat. Muat ulang halaman.</div>'; return; }
   IDX.shopee = KE.buildIndex(T.shopee, 'shopee'); IDX.tiktok = KE.buildIndex(T.tiktok, 'tiktok');
   $('#routeSel').innerHTML = Object.keys(T.logistik.STANDARD).map(k => `<option value="${esc(k)}" ${k === ROUTE_DEFAULT ? 'selected' : ''}>${esc(ROUTE_ID(k))}</option>`).join('');
-  setupPickers(); renderSatu(); $('#setSummary').innerHTML = settingsText();
+  setupPickers(); setupSticky(); renderSums(); renderSatu(); $('#setSummary').innerHTML = settingsText();
 }
 init();

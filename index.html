@@ -52,50 +52,58 @@
     <label class="f"><span>Harga jual sekarang <i>opsional, untuk cek untung</i></span><div class="money"><b>Rp</b><input id="now" inputmode="numeric" placeholder="0"></div></label>
   </section>
 
-  <section class="card only-shopee">
-    <h2><span class="pf sh"></span>Pengaturan Shopee</h2>
-    <div class="f"><span>Status toko</span>
-      <div class="pills" data-k="sh.status"><button data-v="nonstar" class="on">Non-Star / Star / Star+</button><button data-v="mall">Mall</button></div></div>
-    <div class="tg"><label><input type="checkbox" data-k="sh.ongkir" checked><span>Gratis Ongkir XTRA</span></label><small id="ongkirInfo">Persen sesuai kategori</small></div>
-    <div class="f sub" id="ukuranRow"><span>Ukuran produk</span>
-      <div class="pills" data-k="sh.ukuran"><button data-v="biasa" class="on">Biasa</button><button data-v="khusus">Besar / khusus</button></div></div>
-    <div class="f"><span>Promo XTRA</span>
-      <div class="pills" data-k="sh.promo"><button data-v="none" class="on">Tidak ikut</button><button data-v="xtra">XTRA 4,5%</button><button data-v="xtraplus">XTRA+ 6,5%</button></div></div>
-    <div class="tg"><label><input type="checkbox" data-k="sh.live"><span>Live / Video XTRA</span></label><small>3%, jadi 2% bila ikut Promo XTRA, maks. Rp20.000</small></div>
-    <div class="tg"><label><input type="checkbox" data-k="sh.preorder"><span>Produk pre-order</span></label><small>Tambahan 3%</small></div>
-    <div class="tg"><label><input type="checkbox" data-k="sh.umk"><span>Insentif UMK terverifikasi</span></label><small>Biaya admin dipotong 50%. Daftar lewat SAPA UMKM, perlu NIB.</small></div>
-  </section>
-
-  <section class="card only-tiktok">
-    <h2><span class="pf tt"></span>Pengaturan TikTok Shop</h2>
-    <div class="f"><span>Status toko</span>
-      <div class="pills" data-k="tt.status"><button data-v="nonmall" class="on">Non-Mall</button><button data-v="mall">Mall</button></div></div>
-    <div class="f"><span>Program diskon komisi</span>
-      <select data-k="tt.program">
-        <option value="0">Tidak ikut program</option>
-        <option value="1">Ikut Growth Xtra</option>
-        <option value="2">Belanja GMV Max ≥ 3% dari GMV</option>
-        <option value="3">Growth Xtra + GMV Max ≥ 3%</option>
-      </select></div>
-    <div class="tg"><label><input type="checkbox" data-k="tt.logOn" checked><span>Hitung biaya logistik</span></label><small>Tarif STANDARD per paket</small></div>
-    <div class="row2 sub" id="logRow">
-      <label class="f"><span>Rute kirim</span><select data-k="tt.route" id="routeSel"></select></label>
-      <label class="f"><span>Berat paket</span><select data-k="tt.berat">
-        <option value="0">0 sampai 1 kg</option><option value="1">1 sampai 2 kg</option><option value="2">2 sampai 3 kg</option><option value="3">3 sampai 4 kg</option><option value="4">4 sampai 5 kg</option><option value="5">Di atas 5 kg</option></select></label>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="f"><span>Pembulatan harga</span>
-      <div class="pills" data-k="step"><button data-v="100">Rp100</button><button data-v="500" class="on">Rp500</button><button data-v="1000">Rp1.000</button></div></div>
-  </section>
-
   <section id="detail" aria-live="polite"></section>
+
+  <details class="set only-shopee" id="setSh">
+    <summary><span class="pf sh"></span><span class="st"><b>Pengaturan Shopee</b><small id="sumSh"></small></span><span class="ub">Ubah</span></summary>
+    <div class="set-body">
+      <div class="grp"><div class="gl">Status toko</div>
+        <div class="pills segc" data-k="sh.status"><button data-v="nonstar" class="on">Non-Star / Star</button><button data-v="mall">Mall</button></div></div>
+      <div class="grp"><div class="gl">Promo XTRA</div>
+        <div class="pills segc" data-k="sh.promo"><button data-v="none" class="on">Tidak ikut</button><button data-v="xtra">XTRA 4,5%</button><button data-v="xtraplus">XTRA+ 6,5%</button></div></div>
+      <div class="list">
+      <label class="sw-row"><span class="tx"><b>Gratis Ongkir XTRA</b><small id="ongkirInfo">Persen sesuai kategori</small></span><input type="checkbox" class="switch" data-k="sh.ongkir" checked></label>
+        <div class="sub-row" id="ukuranRow"><span>Ukuran produk</span><div class="pills segc sm" data-k="sh.ukuran"><button data-v="biasa" class="on">Biasa</button><button data-v="khusus">Besar</button></div></div>
+      <label class="sw-row"><span class="tx"><b>Live / Video XTRA</b><small>3%, jadi 2% bila ikut Promo XTRA, maks. Rp20.000</small></span><input type="checkbox" class="switch" data-k="sh.live"></label>
+      <label class="sw-row"><span class="tx"><b>Produk pre-order</b><small>Tambahan 3%</small></span><input type="checkbox" class="switch" data-k="sh.preorder"></label>
+      <label class="sw-row"><span class="tx"><b>Insentif UMK terverifikasi</b><small>Biaya admin dipotong 50%. Daftar lewat SAPA UMKM, perlu NIB.</small></span><input type="checkbox" class="switch" data-k="sh.umk"></label>
+      </div>
+    </div>
+  </details>
+
+  <details class="set only-tiktok" id="setTt">
+    <summary><span class="pf tt"></span><span class="st"><b>Pengaturan TikTok Shop</b><small id="sumTt"></small></span><span class="ub">Ubah</span></summary>
+    <div class="set-body">
+      <div class="grp"><div class="gl">Status toko</div>
+        <div class="pills segc" data-k="tt.status"><button data-v="nonmall" class="on">Non-Mall</button><button data-v="mall">Mall</button></div></div>
+      <div class="grp"><div class="gl">Program diskon komisi</div>
+        <select data-k="tt.program">
+          <option value="0">Tidak ikut program</option>
+          <option value="1">Ikut Growth Xtra</option>
+          <option value="2">Belanja GMV Max ≥ 3% dari GMV</option>
+          <option value="3">Growth Xtra + GMV Max ≥ 3%</option>
+        </select></div>
+      <div class="list">
+      <label class="sw-row"><span class="tx"><b>Hitung biaya logistik</b><small>Tarif STANDARD per paket</small></span><input type="checkbox" class="switch" data-k="tt.logOn" checked></label>
+        <div class="row2 sub-row2" id="logRow">
+          <label class="f"><span>Rute kirim</span><select data-k="tt.route" id="routeSel"></select></label>
+          <label class="f"><span>Berat paket</span><select data-k="tt.berat">
+            <option value="0">0 sampai 1 kg</option><option value="1">1 sampai 2 kg</option><option value="2">2 sampai 3 kg</option><option value="3">3 sampai 4 kg</option><option value="4">4 sampai 5 kg</option><option value="5">Di atas 5 kg</option></select></label>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="set" id="setUm">
+    <summary><span class="pf um"></span><span class="st"><b>Pembulatan harga</b><small id="sumUm">Ke Rp500 terdekat ke atas</small></span><span class="ub">Ubah</span></summary>
+    <div class="set-body"><div class="pills segc" data-k="step"><button data-v="100">Rp100</button><button data-v="500" class="on">Rp500</button><button data-v="1000">Rp1.000</button></div></div>
+  </details>
 
   <a class="book" id="bookLink" href="#" target="_blank" rel="noopener">
     <b>Mau untung lebih besar?</b>
     <span>Pelajari cara riset produk, promosi gratis, dan iklan anti-boncos di buku <i>Laris Tanpa Boncos di Shopee</i>.</span>
   </a>
+  <div class="sticky" id="sticky" hidden></div>
   <p class="fine">Tarif dari pusat edukasi penjual resmi tiap platform, per 1 Desember 2026. Hasil adalah perkiraan per barang untuk pesanan yang selesai, belum termasuk komisi afiliasi, voucher, dan biaya iklan. JagaCuan by paamiy tidak berafiliasi dengan Shopee maupun TikTok Shop.</p>
 </main>
 
