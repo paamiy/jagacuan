@@ -121,6 +121,10 @@ async function report() {
 async function main() {
   checkLength();
   if (!TOKEN && !DRY) { console.log('THREADS_TOKEN belum diisi. Otomasi dilewati.'); return; }
+  if (!DRY) {
+    const me = await call('GET', '/me', { fields: 'username' });
+    summary.push(`🔑 Token aktif untuk akun @${me.username}`);
+  }
   await runPosts();
   await runReplies();
   await report();
