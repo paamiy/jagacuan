@@ -108,7 +108,7 @@
       return {
         i,
         leaf,
-        path: platform === 'tiktok' ? [r[0], r[1], r[2]].filter(Boolean).join(' › ') : [r[0], r[1], r[2]].join(' › '),
+        path: [r[0], r[1], r[2]].filter((x, k, a) => x && x !== a[k - 1]).join(' › '),
         nLeaf: norm(leaf),
         nAll: norm([r[0], r[1], r[2]].join(' ')),
         nMid: norm(r[1])
@@ -117,7 +117,7 @@
   }
 
   const DEMO = ['bayi', 'anak', 'pria', 'wanita', 'laki', 'perempuan', 'hewan', 'kaki', 'mobil', 'motor'];
-  const SYN = { tumbler: 'botol minum', tumblr: 'botol minum', tote: 'tas', totebag: 'tas', sendal: 'sandal', hp: 'handphone', casing: 'case', kerudung: 'hijab', jilbab: 'hijab', kaos: 'kaos atasan', tshirt: 'kaos atasan', kemeja: 'kemeja atasan', blouse: 'blus atasan', blus: 'blus atasan', skincare: 'perawatan wajah', serum: 'serum', sabun: 'sabun', sambal: 'sambal saus', lipstik: 'lipstik makeup', lipstick: 'lipstik makeup', bedak: 'bedak makeup', maskara: 'maskara makeup', foundation: 'foundation makeup', sneakers: 'sneakers sepatu', sneaker: 'sneakers sepatu' };
+  const SYN = { tumbler: 'botol minum', tumblr: 'botol minum', tote: 'tas', totebag: 'tas', sendal: 'sandal', hp: 'handphone', casing: 'casing case', case: 'casing case', kerudung: 'hijab', jilbab: 'hijab', kaos: 'kaos atasan', tshirt: 'kaos atasan', kemeja: 'kemeja atasan', blouse: 'blus atasan', blus: 'blus atasan', skincare: 'perawatan wajah', serum: 'serum', sabun: 'sabun', sambal: 'sambal saus', lipstik: 'lipstik makeup', lipstick: 'lipstik makeup', bedak: 'bedak makeup', maskara: 'maskara makeup', foundation: 'foundation makeup', sneakers: 'sneakers sepatu', sneaker: 'sneakers sepatu' };
   function tokens(s) {
     const out = [];
     for (const t of norm(s).split(' ')) {
@@ -150,27 +150,42 @@
   }
 
   // Tebak kategori dari teks bebas (nama produk atau nama kategori): kata boleh sebagian cocok
-  function guess(index, text) {
+  function scoreAll(index, text) {
     const tk = tokens(text);
-    if (!tk.length) return null;
-    let best = null, bestScore = 0;
+    if (!tk.length) return [];
+    const out = [];
     for (const e of index) {
-      let score = 0;
-      tk.forEach((t, k) => {
+      let score = 0, hit = 0;
+      [...new Set(tk)].forEach((t, k) => {
         const w = k === 0 ? 1.6 : 1;
         const re = new RegExp('(^| )' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-        if (re.test(e.nLeaf)) score += 3 * w;
-        else if (re.test(e.nMid)) score += 1.5 * w;
-        else if (re.test(e.nAll)) score += 0.5 * w;
+        if (re.test(e.nLeaf)) { score += 3 * w; hit++; }
+        else if (re.test(e.nMid)) { score += 1.5 * w; hit++; }
+        else if (re.test(e.nAll)) { score += 0.5 * w; hit++; }
       });
+      if (score <= 0) continue;
+      score += 1.5 * Math.max(0, hit - 1);
       for (const w of DEMO) if (e.nAll.includes(w) && !tk.includes(w)) score -= 0.3;
       if (e.nAll.startsWith('bekas')) score -= 2;
+      if (e.nLeaf.includes('lainnya')) score -= 1;
       score -= e.nLeaf.split(' ').length * 0.05;
-      if (score > bestScore) { bestScore = score; best = e; }
+      if (score >= 1.5) out.push({ e, score });
     }
-    return bestScore >= 1.5 ? { e: best, score: bestScore } : null;
+    return out.sort((a, b) => b.score - a.score);
+  }
+  function guess(index, text) { return scoreAll(index, text)[0] || null; }
+  // Beberapa tebakan teratas dengan nama berbeda
+  function guessTop(index, text, n) {
+    const seen = new Set(), res = [];
+    for (const r of scoreAll(index, text)) {
+      const k = r.e.nLeaf + '|' + r.e.nMid;
+      if (seen.has(k)) continue;
+      seen.add(k); res.push(r.e);
+      if (res.length >= (n || 3)) break;
+    }
+    return res;
   }
 
-  const KE = { PROSES, fees, profitAt, solvePrice, status, rp, fmtPct, buildIndex, search, guess, norm };
+  const KE = { PROSES, fees, profitAt, solvePrice, status, rp, fmtPct, buildIndex, search, guess, guessTop, norm };
   if (typeof module !== 'undefined') module.exports = KE; else root.KE = KE;
 })(typeof window !== 'undefined' ? window : globalThis);

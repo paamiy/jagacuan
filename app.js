@@ -46,38 +46,84 @@ const platforms = () => S.plat === 'both' ? ['shopee', 'tiktok'] : [S.plat];
 const catRow = (pf, i) => (pf === 'shopee' ? T.shopee : T.tiktok)[i];
 
 // ---------- pilih kategori ----------
+const TREE = {}, BROWSE = { shopee: null, tiktok: null }, SUGG = { shopee: [], tiktok: [] };
+function buildTree(pf) {
+  const root = { kids: new Map() };
+  (pf === 'shopee' ? T.shopee : T.tiktok).forEach((r, i) => {
+    let n = root;
+    const parts = [r[0], r[1], r[2]].filter(Boolean);
+    parts.forEach((p, k) => {
+      if (!n.kids.has(p)) n.kids.set(p, { kids: new Map() });
+      n = n.kids.get(p);
+      if (k === parts.length - 1) n.idx = i;
+    });
+  });
+  TREE[pf] = root;
+}
+function rateText(pf, i) {
+  const r = catRow(pf, i);
+  if (pf === 'shopee') {
+    const adm = S.sh.status === 'mall' ? r[4] : r[3];
+    return 'admin ' + pct(S.sh.umk ? adm / 2 : adm) + (S.sh.ongkir && r[5] ? ' + ongkir ' + pct(S.sh.ukuran === 'khusus' ? r[7] : r[5]) : '');
+  }
+  const p = (S.tt.status === 'mall' ? r[5] : r[4])[S.tt.program];
+  return 'komisi ' + pct(p + r[3]);
+}
 function setupPickers() {
   $$('.pick').forEach(box => {
     const pf = box.dataset.pf, inp = box.querySelector('input'), drop = box.querySelector('.drop');
     let hl = -1, list = [];
-    const show = () => {
-      list = KE.search(IDX[pf], inp.value, 8);
-      hl = -1;
+    const showSearch = () => {
+      BROWSE[pf] = null;
+      list = KE.search(IDX[pf], inp.value, 8); hl = -1;
       drop.innerHTML = list.length
-        ? list.map((e, k) => `<button type="button" data-k="${k}"><b>${esc(e.leaf)}</b><small>${esc(e.path)}</small></button>`).join('')
-        : `<div class="none">Tidak ketemu. Coba kata lain, misalnya nama jenis produknya.</div>`;
+        ? list.map((e, k) => `<button type="button" data-k="${k}"><b>${esc(e.leaf)}</b><small>${esc(e.path)} · ${rateText(pf, e.i)}</small></button>`).join('')
+        : `<div class="none">Tidak ketemu. Coba kata lain, atau ketuk Telusuri untuk memilih dari daftar.</div>`;
       drop.classList.toggle('open', inp.value.trim().length > 0);
     };
-    const choose = e => {
-      S.cat[pf] = e.i; S.picked[pf] = true; inp.value = ''; drop.classList.remove('open');
+    const showBrowse = () => {
+      let node = TREE[pf];
+      for (const p of BROWSE[pf]) node = node.kids.get(p);
+      const kids = [...node.kids.entries()];
+      drop.innerHTML = `<div class="bhead">${BROWSE[pf].length ? '<button type="button" class="back">‹ Kembali</button>' : ''}<span>${BROWSE[pf].length ? esc(BROWSE[pf].join(' › ')) : 'Pilih kategori utama'}</span></div>`
+        + kids.map(([name, n], k) => `<button type="button" data-b="${k}" class="${n.kids.size ? 'has' : ''}"><b>${esc(name)}</b>${n.kids.size ? '' : `<small>${rateText(pf, n.idx)}</small>`}</button>`).join('');
+      drop.classList.add('open');
+      drop._kids = kids;
+    };
+    const choose = i => {
+      S.cat[pf] = i; S.picked[pf] = true; inp.value = ''; BROWSE[pf] = null; drop.classList.remove('open');
       if (S.plat === 'both') autoOther(pf);
       renderChosen(); renderSatu();
     };
-    inp.addEventListener('input', show);
-    inp.addEventListener('focus', () => inp.value && show());
+    inp.addEventListener('input', showSearch);
+    inp.addEventListener('focus', () => inp.value && showSearch());
     inp.addEventListener('keydown', ev => {
-      const btns = drop.querySelectorAll('button');
+      const btns = drop.querySelectorAll('button[data-k]');
       if (ev.key === 'ArrowDown') { hl = Math.min(hl + 1, btns.length - 1); ev.preventDefault(); }
       else if (ev.key === 'ArrowUp') { hl = Math.max(hl - 1, 0); ev.preventDefault(); }
-      else if (ev.key === 'Enter' && list.length) { choose(list[Math.max(hl, 0)]); ev.preventDefault(); return; }
+      else if (ev.key === 'Enter' && list.length) { choose(list[Math.max(hl, 0)].i); ev.preventDefault(); return; }
       else if (ev.key === 'Escape') { drop.classList.remove('open'); return; }
       btns.forEach((b, k) => b.classList.toggle('hl', k === hl));
     });
-    drop.addEventListener('mousedown', ev => {
-      const b = ev.target.closest('button'); if (!b) return;
-      ev.preventDefault(); choose(list[Number(b.dataset.k)]);
+    box.querySelector('.browse').addEventListener('click', () => {
+      if (drop.classList.contains('open') && BROWSE[pf]) { drop.classList.remove('open'); BROWSE[pf] = null; return; }
+      BROWSE[pf] = []; inp.value = ''; showBrowse();
     });
-    inp.addEventListener('blur', () => setTimeout(() => drop.classList.remove('open'), 150));
+    drop.addEventListener('mousedown', ev => ev.preventDefault());
+    drop.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      if (b.classList.contains('back')) { BROWSE[pf].pop(); showBrowse(); return; }
+      if (b.dataset.k != null) { choose(list[Number(b.dataset.k)].i); return; }
+      const [name, n] = drop._kids[Number(b.dataset.b)];
+      if (n.kids.size) { BROWSE[pf].push(name); showBrowse(); } else choose(n.idx);
+    });
+    box.querySelector('.sugg').addEventListener('click', ev => {
+      const b = ev.target.closest('button[data-i]'); if (b) choose(Number(b.dataset.i));
+    });
+    box.querySelector('.chosen').addEventListener('click', ev => {
+      if (ev.target.closest('.ganti')) { S.picked[pf] = false; renderSatu(); inp.focus(); }
+    });
+    document.addEventListener('pointerdown', ev => { if (!ev.composedPath().includes(box)) { drop.classList.remove('open'); BROWSE[pf] = null; } });
   });
 }
 // Saat bandingkan: tebak kategori platform lain dari kategori yang dipilih
@@ -90,10 +136,13 @@ function autoOther(pf) {
 }
 function renderChosen() {
   $$('.pick').forEach(box => {
-    const pf = box.dataset.pf, i = S.cat[pf], el = box.querySelector('.chosen');
-    if (i == null) { el.innerHTML = ''; return; }
+    const pf = box.dataset.pf, i = S.cat[pf], el = box.querySelector('.chosen'), sg = box.querySelector('.sugg');
+    const showSugg = !S.picked[pf] && SUGG[pf].length > 1;
+    sg.innerHTML = showSugg ? `<div class="sl">Pilih yang paling mirip dengan produkmu:</div>` + SUGG[pf].map(e =>
+      `<button type="button" data-i="${e.i}" class="${e.i === i ? 'on' : ''}"><span class="rd"></span><span class="tx"><b>${esc(e.leaf)}</b><small>${esc(e.path)}</small></span><span class="rt">${rateText(pf, e.i)}</span></button>`).join('') : '';
+    if (i == null || showSugg) { el.innerHTML = ''; return; }
     const e = IDX[pf][i];
-    el.innerHTML = (S.picked[pf] ? '' : '<span class="g">Tebakan</span>') + `<b>${esc(e.leaf)}</b> · ${esc(e.path)}` + (S.picked[pf] ? '' : ' <small>(ketik untuk ganti)</small>');
+    el.innerHTML = `<div class="cc ${S.picked[pf] ? '' : 'guess'}"><span class="tx">${S.picked[pf] ? '' : '<span class="g">Tebakan dari nama produk</span>'}<b>${esc(e.leaf)}</b><small>${esc(e.path)}</small></span><span class="rt">${rateText(pf, i)}</span><button type="button" class="ganti">Ganti</button></div>`;
   });
   const i = S.cat.shopee;
   $('#ongkirInfo').textContent = i == null ? 'Persen sesuai kategori' : (() => {
@@ -107,11 +156,13 @@ function inputs() {
   const target = S.tType === 'pct' ? { type: 'pct', value: val('target') } : { type: 'rp', value: val('target') };
   return { cost: val('modal') + val('kemasan'), modal: val('modal'), target, now: val('now'), nama: $('#nama').value };
 }
+let lastNama = null;
 function ensureCats(nama) {
+  const changed = nama !== lastNama; lastNama = nama;
   for (const pf of platforms()) {
     if (S.picked[pf]) continue;
-    const g = nama.trim() ? KE.guess(IDX[pf], nama) : null;
-    S.cat[pf] = g ? g.e.i : (S.picked[pf] ? S.cat[pf] : null);
+    if (changed || !SUGG[pf].length) SUGG[pf] = nama.trim() ? KE.guessTop(IDX[pf], nama, 3) : [];
+    if (changed || S.cat[pf] == null) S.cat[pf] = SUGG[pf].length ? SUGG[pf][0].i : null;
   }
   renderChosen();
 }
@@ -132,7 +183,14 @@ function renderSatu() {
     const need = [];
     if (missing.length) need.push('kategori ' + missing.map(p => PF_NAME[p]).join(' dan '));
     if (!inp.modal) need.push('modal');
-    hero.innerHTML = `<div class="empty">Isi ${need.join(' dan ')} untuk melihat harga jual yang aman dari rugi.</div>`;
+    const done = { nama: !!inp.nama.trim() || !missing.length, kat: !missing.length, modal: !!inp.modal };
+    hero.innerHTML = `<div class="lbl">Harga jual aman${pfs.length === 1 ? ' di ' + PF_NAME[pfs[0]] : ''}</div>
+      <div class="big ghost">Rp<span>···</span></div>
+      <ol class="todo">
+        <li class="${done.nama ? 'ok' : ''}"><i>1</i>Ketik nama produk</li>
+        <li class="${done.kat ? 'ok' : ''}"><i>2</i>Pilih kategori</li>
+        <li class="${done.modal ? 'ok' : ''}"><i>3</i>Isi modal</li>
+      </ol>`;
     det.innerHTML = ''; renderSticky(null); return;
   }
   const R = {};
@@ -539,6 +597,6 @@ async function init() {
   } catch (e) { $('#heroOut').innerHTML = '<div class="empty">Data tarif gagal dimuat. Muat ulang halaman.</div>'; return; }
   IDX.shopee = KE.buildIndex(T.shopee, 'shopee'); IDX.tiktok = KE.buildIndex(T.tiktok, 'tiktok');
   $('#routeSel').innerHTML = Object.keys(T.logistik.STANDARD).map(k => `<option value="${esc(k)}" ${k === ROUTE_DEFAULT ? 'selected' : ''}>${esc(ROUTE_ID(k))}</option>`).join('');
-  setupPickers(); setupSticky(); renderSums(); renderSatu(); $('#setSummary').innerHTML = settingsText();
+  buildTree('shopee'); buildTree('tiktok'); setupPickers(); setupSticky(); renderSums(); renderSatu(); $('#setSummary').innerHTML = settingsText();
 }
 init();

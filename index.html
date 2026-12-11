@@ -16,30 +16,30 @@
 
 <header class="hero">
   <div class="topbar">
-    <div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M36 9c5 0 9 4 14 9c5-5 9-9 14-9c4 0 6 4 3 9l-6 9H39l-6-9c-3-5-1-9 3-9z" fill="#FFFFFF"/><rect x="37" y="27" width="26" height="7" rx="3.5" fill="var(--dotc)"/><path d="M40 36h20c17 9 28 25 28 40c0 12-13 19-38 19S12 88 12 76c0-15 11-31 28-40z" fill="#FFFFFF"/><path d="M33 66l11 11 23-24" fill="none" stroke="var(--hero-solid)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>JagaCuan<small class="by">by paamiy</small></div>
-    <div class="ver" id="ver">Tarif per 1 Des 2026</div>
+    <div class="brand"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M36 9c5 0 9 4 14 9c5-5 9-9 14-9c4 0 6 4 3 9l-6 9H39l-6-9c-3-5-1-9 3-9z" fill="#FFFFFF"/><rect x="37" y="27" width="26" height="7" rx="3.5" fill="var(--dotc)"/><path d="M40 36h20c17 9 28 25 28 40c0 12-13 19-38 19S12 88 12 76c0-15 11-31 28-40z" fill="#FFFFFF"/><path d="M33 66l11 11 23-24" fill="none" stroke="var(--hero-solid)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bt"><b>JagaCuan</b><small class="by">by paamiy</small></span></div>
+    <nav class="modes" aria-label="Mode">
+      <button class="mode on" data-mode="satu">1 produk</button>
+      <button class="mode" data-mode="batch">Banyak</button>
+    </nav>
   </div>
-  <nav class="modes" aria-label="Mode">
-    <button class="mode on" data-mode="satu">Hitung 1 produk</button>
-    <button class="mode" data-mode="batch">Banyak produk</button>
-  </nav>
   <div class="seg" role="tablist" aria-label="Platform" id="platSeg">
     <button role="tab" data-plat="shopee" aria-selected="true">Shopee</button>
     <button role="tab" data-plat="tiktok" aria-selected="false">TikTok Shop</button>
     <button role="tab" data-plat="both" aria-selected="false">Bandingkan</button>
   </div>
   <div id="heroOut" class="hero-out" aria-live="polite"></div>
+  <div class="ver" id="ver">Tarif per 1 Des 2026</div>
 </header>
 
 <main id="satu">
   <section class="card">
     <h2>Produkmu</h2>
-    <label class="f"><span>Nama produk <i>opsional</i></span>
-      <input id="nama" type="text" placeholder="Contoh: Keripik pisang 250 gr" autocomplete="off"></label>
-    <div class="f only-shopee"><span>Kategori Shopee</span>
-      <div class="pick" data-pf="shopee"><input type="text" placeholder="Ketik jenis produk, misalnya kaos" autocomplete="off"><div class="drop"></div><div class="chosen"></div></div></div>
-    <div class="f only-tiktok"><span>Kategori TikTok Shop</span>
-      <div class="pick" data-pf="tiktok"><input type="text" placeholder="Ketik jenis produk, misalnya kaos" autocomplete="off"><div class="drop"></div><div class="chosen"></div></div></div>
+    <label class="f"><span>Nama produk</span>
+      <input id="nama" type="text" placeholder="Contoh: Keripik pisang 250 gr" autocomplete="off"><small class="hint">Ketik nama produk, kategorinya kami carikan.</small></label>
+    <div class="f only-shopee"><span>Kategori Shopee <i>menentukan persen biaya admin</i></span>
+      <div class="pick" data-pf="shopee"><div class="sugg"></div><div class="chosen"></div><div class="srch"><input type="text" placeholder="Cari kategori, misalnya kaos" autocomplete="off"><button type="button" class="browse">Telusuri</button></div><div class="drop"></div></div></div>
+    <div class="f only-tiktok"><span>Kategori TikTok Shop <i>menentukan persen komisi</i></span>
+      <div class="pick" data-pf="tiktok"><div class="sugg"></div><div class="chosen"></div><div class="srch"><input type="text" placeholder="Cari kategori, misalnya kaos" autocomplete="off"><button type="button" class="browse">Telusuri</button></div><div class="drop"></div></div></div>
     <div class="row2">
       <label class="f"><span>Modal / HPP</span><div class="money"><b>Rp</b><input id="modal" inputmode="numeric" placeholder="0"></div></label>
       <label class="f"><span>Kemasan</span><div class="money"><b>Rp</b><input id="kemasan" inputmode="numeric" placeholder="0"></div></label>
