@@ -1,6 +1,6 @@
 // JagaCuan: tampilan dan alur. Mesin hitung ada di engine.js.
 const CONFIG = {
-  LYNK_URL: 'https://lynk.id/jadipinteronline', // isi dengan link Lynk buku, misalnya https://lynk.id/username/laris-tanpa-boncos
+  LYNK_URL: 'https://lynk.id/jadipinteronline/vr3mvq4n03gz', // isi dengan link Lynk buku, misalnya https://lynk.id/username/laris-tanpa-boncos
   TARIF_LABEL: 'Tarif per 1 Des 2026'
 };
 
