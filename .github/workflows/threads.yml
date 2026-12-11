@@ -1,0 +1,36 @@
+name: Otomasi Threads JagaCuan
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: threads-otomasi
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  jalan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Jalankan otomasi
+        env:
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+        run: node automation/threads.mjs
+      - name: Simpan catatan (post terbit dan komentar yang sudah dibalas)
+        run: |
+          if [ -n "$(git status --porcelain automation/state.json)" ]; then
+            git config user.name "jagacuan-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add automation/state.json
+            git commit -m "Catatan otomasi Threads"
+            git push
+          fi

@@ -1,0 +1,100 @@
+{
+  "catatan": "Waktu dalam WIB (+07:00). Setiap post berisi satu atau beberapa bagian; bagian kedua dan seterusnya diterbitkan sebagai balasan berantai (utas). gambar = nama file di folder promo/ situs JagaCuan.",
+  "posts": [
+    {
+      "id": "p1-peluncuran",
+      "waktu": "2026-12-12T19:30:00+07:00",
+      "bagian": [
+        {
+          "teks": "Penjual Shopee & TikTok Shop yang tokonya rame tapi saldo gitu-gitu aja.\nBisa jadi bukan jualannya yang salah, tapi harganya.\n\nAku bikin kalkulator gratis, namanya JagaCuan:\n- Ketik nama produk, kategori & biaya adminnya ketemu sendiri\n- Langsung keluar harga jual yang aman dari rugi\n- Bandingin Shopee vs TikTok Shop dalam 1 layar\n\nMau coba? Komen \"CUAN\", link-nya aku balas di komentarmu 👇",
+          "gambar": "promo-hitung.png"
+        }
+      ]
+    },
+    {
+      "id": "p2-utas-rugi",
+      "waktu": "2026-12-14T19:30:00+07:00",
+      "bagian": [
+        {
+          "teks": "Jual Rp14.000, modal Rp11.000. Kamu pikir untung Rp3.000?\n\nSalah. Kamu RUGI Rp665 setiap barang laku.\nMakin laris, makin boncos. Ini hitungannya 🧵"
+        },
+        {
+          "teks": "Uang dari pembeli nggak masuk utuh ke saldo kamu.\n\nSebelum cair, Shopee motong dulu:\n• Biaya admin (bisa sampai 10%, tergantung kategori)\n• Gratis Ongkir XTRA kalau kamu ikut\n• Rp1.250 per pesanan\n\nContoh total potongan 17,25% + Rp1.250."
+        },
+        {
+          "teks": "Hitung yang jual Rp14.000:\n\nPotongan 17,25% = Rp2.415\nBiaya pesanan = Rp1.250\nTotal dipotong = Rp3.665\n\nUang yang kamu terima: Rp10.335\nModal + kemasan: Rp11.000\n\nMinus Rp665. Capek packing, malah nombok 🙃"
+        },
+        {
+          "teks": "Masalahnya di rumus \"modal + untung\".\n\nPotongan dihitung dari HARGA JUAL, bukan dari modal. Jadi harga harus dihitung mundur:\n\n(Modal + kemasan + Rp1.250 + untung) ÷ (1 − persen potongan)\n\nHasilnya Rp18.500. Baru di harga ini kamu beneran untung sekitar Rp3.000."
+        },
+        {
+          "teks": "Males ngitung manual tiap tarif berubah?\n\nJagaCuan ngitungin otomatis, gratis. Ketik nama produk, harga jual amannya langsung keluar.\n\nKomen \"CUAN\", link-nya aku balas di komentarmu 👇",
+          "gambar": "promo-rincian.png"
+        }
+      ]
+    },
+    {
+      "id": "p3-bandingkan",
+      "waktu": "2026-12-16T19:30:00+07:00",
+      "bagian": [
+        {
+          "teks": "\"Mending jualan di Shopee atau TikTok Shop?\"\n\nJawabannya: tergantung kategori produkmu. Potongannya beda-beda, kadang selisihnya cuma ratusan rupiah, kadang ribuan per barang.\n\nDi JagaCuan tinggal pilih Bandingkan, harga aman dua platform keluar berdampingan.\nMau cek produkmu? Komen \"CUAN\" 👇",
+          "gambar": "promo-bandingkan.png"
+        }
+      ]
+    },
+    {
+      "id": "p4-banyak-produk",
+      "waktu": "2026-12-18T19:30:00+07:00",
+      "bagian": [
+        {
+          "teks": "Punya puluhan produk dan nggak sempat ngecek satu-satu?\n\nIsi template Excel, upload, dan JagaCuan langsung kasih tahu mana yang RUGI, mana yang TIPIS, mana yang AMAN.\nDatanya dihitung di HP/laptopmu sendiri, nggak dikirim ke mana-mana.\n\nKomen \"CUAN\" kalau mau link-nya 👇",
+          "gambar": "promo-batch.png"
+        }
+      ]
+    },
+    {
+      "id": "p5-tantangan",
+      "waktu": "2026-12-20T19:30:00+07:00",
+      "bagian": [
+        {
+          "teks": "Tantangan malam ini 🔥\n\nKomen: nama produk + modal + harga jual sekarang.\nAku hitungin satu-satu: harga kamu udah aman atau diam-diam boncos.\n\n(Mau langsung cek sendiri? Komen \"CUAN\".)"
+        }
+      ]
+    },
+    {
+      "id": "p6-diskon",
+      "waktu": "2026-12-22T19:30:00+07:00",
+      "bagian": [
+        {
+          "teks": "Mau ikut promo akhir tahun? Hati-hati, diskon 10% itu bukan cuma motong 10% untung.\n\nPotongan Shopee dihitung dari harga SETELAH diskon, dan biaya Rp1.250 per pesanan tetap jalan.\n\nCek dulu: masukkan harga setelah diskon di JagaCuan, kelihatan masih untung atau udah rugi.\nKomen \"CUAN\" buat link-nya 👇",
+          "gambar": "promo-cek.png"
+        }
+      ]
+    },
+    {
+      "id": "p7-ebook",
+      "waktu": "2026-12-24T19:30:00+07:00",
+      "aktif": false,
+      "catatan": "Isi cerita nyata dari pengguna (dengan izin) lalu ubah aktif jadi true.",
+      "bagian": [
+        {
+          "teks": "Seminggu JagaCuan jalan, ternyata banyak yang baru sadar harganya selama ini kemurahan 😅\n\n[cerita nyata pengguna]\n\nYang mau belajar sampai tuntas, dari riset produk sampai iklan anti-boncos, ada di ebook Laris Tanpa Boncos di Shopee, Rp29.900, bonus JagaCuan.\nKomen \"BUKU\" atau \"CUAN\" 👇"
+        }
+      ]
+    }
+  ],
+  "balasan": {
+    "CUAN": [
+      "Udah kak 🙌 Ini link-nya, gratis: https://jagacuan.vercel.app/?dari=threads",
+      "Siap kak! Langsung coba di sini ya: https://jagacuan.vercel.app/?dari=threads 💪",
+      "Ini dia kak 👉 https://jagacuan.vercel.app/?dari=threads Ketik nama produknya, harga aman langsung keluar",
+      "Makasih udah komen kak 🙏 Link JagaCuan: https://jagacuan.vercel.app/?dari=threads",
+      "Gas kak 🔥 https://jagacuan.vercel.app/?dari=threads Kalau bingung, tanya di sini aja"
+    ],
+    "BUKU": [
+      "Ini link ebook-nya kak 🙏 https://lynk.id/jadipinteronline/vr3mvq4n03gz (Rp29.900, langsung dapat PDF + bonus JagaCuan)",
+      "Siap kak! Ebook Laris Tanpa Boncos di Shopee ada di sini: https://lynk.id/jadipinteronline/vr3mvq4n03gz 📘"
+    ]
+  }
+}

@@ -19,3 +19,10 @@ Isi `CONFIG.LYNK_URL` di baris atas `app.js`.
 
 ## Memperbarui tarif
 Ganti file CSV di folder data asli lalu jalankan ulang script konversi, atau edit `data/tarif.json`. Ubah juga `CONFIG.TARIF_LABEL`.
+
+## Otomasi Threads
+- `automation/jadwal.json`: naskah dan jadwal post (WIB) serta variasi balasan untuk komentar CUAN dan BUKU.
+- `automation/threads.mjs`: dijalankan GitHub Actions tiap 15 menit (`.github/workflows/threads.yml`). Menerbitkan post yang jatuh tempo, membalas komentar berkata kunci secara publik, dan menulis ringkasan performa di halaman Actions.
+- Butuh secret repo `THREADS_TOKEN` (token akses Threads jangka panjang, berlaku 60 hari). Tanpa secret, otomasi tidak melakukan apa-apa.
+- Uji tanpa mengirim apa pun: `DRY_RUN=1 node automation/threads.mjs`.
+- Gambar post ada di folder `promo/` dan diambil Threads dari alamat situs.
