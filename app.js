@@ -1,4 +1,4 @@
-// Kalkulator E-Commerce: tampilan dan alur. Mesin hitung ada di engine.js.
+// JagaCuan: tampilan dan alur. Mesin hitung ada di engine.js.
 const CONFIG = {
   LYNK_URL: '', // isi dengan link Lynk buku, misalnya https://lynk.id/username/laris-tanpa-boncos
   TARIF_LABEL: 'Tarif per 1 Des 2026'
@@ -284,7 +284,7 @@ function downloadTemplate() {
     ['Tumbler Stainless 500ml', 28000, 7000, 2000, 'Botol Minum', '', 37000, '']];
   const ws = XLSX.utils.aoa_to_sheet(rows);
   ws['!cols'] = [{ wch: 32 }, { wch: 12 }, { wch: 14 }, { wch: 10 }, { wch: 24 }, { wch: 24 }, { wch: 15 }, { wch: 12 }];
-  const help = XLSX.utils.aoa_to_sheet([['Petunjuk mengisi template Kalkulator E-Commerce'], [''],
+  const help = XLSX.utils.aoa_to_sheet([['Petunjuk mengisi template JagaCuan'], [''],
     ...COLS.map(c => [c[0], c[1] ? 'Wajib' : 'Opsional', c[2]]), [''],
     ['Hapus 3 baris contoh sebelum mengisi produkmu.'],
     ['Angka boleh ditulis 35000 atau 35.000. Target untung boleh Rupiah (5000) atau persen dari harga jual (15%).'],
@@ -293,7 +293,7 @@ function downloadTemplate() {
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Produk');
   XLSX.utils.book_append_sheet(wb, help, 'Petunjuk');
-  XLSX.writeFile(wb, 'template-kalkulator-ecommerce.xlsx');
+  XLSX.writeFile(wb, 'template-jagacuan.xlsx');
 }
 
 function readFile(f) {
@@ -487,12 +487,12 @@ function exportResults() {
     XLSX.utils.book_append_sheet(wb, ws, 'Hasil ' + PF_NAME[pf]);
   }
   const skipped = S.rows.filter(r => rowIssues(r).some(x => x.err));
-  const info = [['Kalkulator E-Commerce'], [CONFIG.TARIF_LABEL], [''], ...settingsText().split('<br>').map(s => [s.replace(/<[^>]+>/g, '')]), [''],
+  const info = [['JagaCuan'], [CONFIG.TARIF_LABEL], [''], ...settingsText().split('<br>').map(s => [s.replace(/<[^>]+>/g, '')]), [''],
     ['Harga aman = harga terkecil (dibulatkan) yang memberi untung bersih sesuai target setelah semua potongan.'],
     ['Hasil adalah perkiraan per barang untuk pesanan yang selesai, belum termasuk komisi afiliasi, voucher, dan iklan.']];
   if (skipped.length) { info.push([''], ['Baris dilewati:']); skipped.forEach(r => info.push([`Baris ${r.line}: ${r.nama}`, rowIssues(r).filter(x => x.err).map(x => x.msg).join(' ')])); }
   XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(info), 'Pengaturan');
-  XLSX.writeFile(wb, 'hasil-kalkulator-ecommerce.xlsx');
+  XLSX.writeFile(wb, 'hasil-jagacuan.xlsx');
 }
 
 // ---------- mulai ----------

@@ -1,12 +1,13 @@
 :root{
+  --hero-solid:#EE4D2D;
   --ink:#141414;--muted:#5C5C5C;--line:#E7E7EA;--soft:#F5F5F6;
   --sh:#EE4D2D;--sh-dark:#B02A0C;--sh-soft:#FFF1EC;
   --tt:#0F0F10;--tt-acc:#25F4EE;--tt-red:#FE2C55;
   --ok:#0E7A41;--ok-bg:#E9F7EF;--warn:#8A5A00;--warn-bg:#FFF6DB;--bad:#A1260A;--bad-bg:#FFEEE8;
   --acc:var(--sh);--hero:var(--sh);--dotc:#FFD9CC;
 }
-body[data-plat="tiktok"]{--acc:var(--tt);--hero:var(--tt);--dotc:var(--tt-acc)}
-body[data-plat="both"]{--acc:#141414;--hero:#141414;--dotc:#EE4D2D}
+body[data-plat="tiktok"]{--hero-solid:#0F0F10;--acc:var(--tt);--hero:var(--tt);--dotc:var(--tt-acc)}
+body[data-plat="both"]{--hero-solid:#141414;--acc:#141414;--hero:#141414;--dotc:#EE4D2D}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#EDEDEF;-webkit-font-smoothing:antialiased}
@@ -175,3 +176,4 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0;border:1px solid 
 .hero-out .meta{gap:4px 14px}
 .hero-out .meta span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
 .duo>div:first-child{background:var(--sh)}.duo>div:last-child{background:#2A2A2E;box-shadow:inset 0 0 0 1px rgba(37,244,238,.35)}
+.brand{display:flex;align-items:center;gap:8px}.brand .logo{width:28px;height:28px;flex:none}

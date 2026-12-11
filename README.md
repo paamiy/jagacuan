@@ -1,6 +1,6 @@
-# Kalkulator E-Commerce
+# JagaCuan
 
-Kalkulator harga jual aman untuk Shopee dan TikTok Shop. Bonus buku *Laris Tanpa Boncos di Shopee*.
+JagaCuan: kalkulator harga jual aman untuk Shopee dan TikTok Shop. Bonus buku *Laris Tanpa Boncos di Shopee*.
 
 ## Isi
 - `index.html`, `style.css`, `app.js`: tampilan dan alur (hitung 1 produk, bandingkan, batch Excel).

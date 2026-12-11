@@ -1,4 +1,4 @@
-// Mesin hitung Kalkulator E-Commerce. Dipakai di browser (window.KE) dan di Node untuk tes.
+// Mesin hitung JagaCuan. Dipakai di browser (window.KE) dan di Node untuk tes.
 (function (root) {
   const PROSES = 1250; // biaya proses pesanan per pesanan (Shopee dan TikTok Shop)
 
