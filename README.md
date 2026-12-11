@@ -1,4 +1,4 @@
-# JagaCuan
+# JagaCuan by paamiy
 
 JagaCuan: kalkulator harga jual aman untuk Shopee dan TikTok Shop. Bonus buku *Laris Tanpa Boncos di Shopee*.
 

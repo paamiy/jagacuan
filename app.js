@@ -487,7 +487,7 @@ function exportResults() {
     XLSX.utils.book_append_sheet(wb, ws, 'Hasil ' + PF_NAME[pf]);
   }
   const skipped = S.rows.filter(r => rowIssues(r).some(x => x.err));
-  const info = [['JagaCuan'], [CONFIG.TARIF_LABEL], [''], ...settingsText().split('<br>').map(s => [s.replace(/<[^>]+>/g, '')]), [''],
+  const info = [['JagaCuan by paamiy'], [CONFIG.TARIF_LABEL], [''], ...settingsText().split('<br>').map(s => [s.replace(/<[^>]+>/g, '')]), [''],
     ['Harga aman = harga terkecil (dibulatkan) yang memberi untung bersih sesuai target setelah semua potongan.'],
     ['Hasil adalah perkiraan per barang untuk pesanan yang selesai, belum termasuk komisi afiliasi, voucher, dan iklan.']];
   if (skipped.length) { info.push([''], ['Baris dilewati:']); skipped.forEach(r => info.push([`Baris ${r.line}: ${r.nama}`, rowIssues(r).filter(x => x.err).map(x => x.msg).join(' ')])); }
