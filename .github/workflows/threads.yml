@@ -1,8 +1,6 @@
-name: Otomasi Threads JagaCuan
+name: Otomasi Threads JagaCuan (cadangan manual)
 
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
 
 concurrency:
